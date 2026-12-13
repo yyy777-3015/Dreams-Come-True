@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dreams Come True | 나의 저축 설계</title>
+<style>
+:root{--g:#176b5b;--p:#e9f4ef;--ink:#20312d;--muted:#71807b;--line:#dce7e2;--bg:#f5f8f6;--gold:#f0a43a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,"Malgun Gothic",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:24px}.brand h1{font-size:21px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:0}.tag{background:#fff2dc;color:#92601d;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#145e51,#27836c);color:white;border-radius:20px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center}.hero h2{font-size:27px;line-height:1.3;margin:0 0 7px}.hero p{margin:0;color:#d8eee6}.hero .icon{font-size:55px}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:18px;margin-top:18px}.side,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 10px 28px #183b2b0d}.side{padding:12px;height:max-content;position:sticky;top:12px}.nav{display:block;width:100%;text-align:left;border:0;background:none;color:#53645e;font-weight:bold;padding:11px;border-radius:10px;margin:2px 0}.nav.active{background:var(--p);color:var(--g)}.nav span{display:inline-block;width:27px}.side small{display:block;border-top:1px solid var(--line);padding:12px 6px 3px;color:var(--muted);font-size:11px;margin-top:10px}
+.panel{display:none;padding:24px;min-width:0}.panel.active{display:block}.eyebrow{font-size:11px;color:var(--g);font-weight:800;letter-spacing:1px}.panel h2{font-size:23px;margin:4px 0}.desc{color:var(--muted);font-size:14px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:13px;font-weight:bold;color:#45564f}input,select{padding:11px 12px;border:1px solid #ccd9d3;border-radius:10px;background:white;min-width:0}input:focus,select:focus{outline:2px solid #b5d9cb;border-color:var(--g)}.hint{font-size:11px;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:bold;background:var(--g);color:#fff}.btn.alt{background:var(--p);color:var(--g)}.btn.gold{background:var(--gold);color:#38270c}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.box{background:var(--p);border:1px solid #d1e6dc;border-radius:14px;padding:17px;margin-top:16px}.warn{background:#fff8e9;border:1px solid #f0e0bd;border-radius:10px;padding:12px;color:#766443;font-size:12px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.choice{background:white;border:1.5px solid var(--line);border-radius:15px;padding:18px;text-align:left}.choice:hover,.choice.selected{border-color:var(--g);background:#f2faf6}.choice .emoji{font-size:34px}.choice h3{margin:5px 0}.choice p{font-size:13px;color:var(--muted);margin:0 0 12px}.pill{display:inline-block;background:#fff1d9;color:#8d5b17;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.stat{background:white;border:1px solid var(--line);border-radius:11px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:17px}.big{font-size:30px;color:var(--g);font-weight:900}
+.itemgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.item b{display:block}.item small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f4f8f6}
+.chat{background:#f7faf8;border:1px solid var(--line);padding:14px;border-radius:13px;min-height:100px}.bubble{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;white-space:pre-line}.bubble.ai{border-left:4px solid var(--g)}
+footer{text-align:center;color:#91a09a;font-size:11px;padding:20px}
+@media(max-width:760px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;padding:7px}.nav{white-space:nowrap;width:auto;padding:9px}.side small{display:none}.hero{padding:20px}.hero h2{font-size:22px}.hero .icon{font-size:42px}.panel{padding:17px}.grid,.cards{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr}.itemgrid{grid-template-columns:1fr}.tag{display:none}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">₩</div><div><h1>Dreams Come True</h1><p>나의 저축 설계 · 청소년 금융 체험</p></div></div><div class="tag">SAVE YOUR FUTURE</div></header>
+<section class="hero"><div><h2>오늘의 작은 저축이<br>내일의 꿈을 만듭니다!</h2><p>나에게 맞는 저축 방법을 선택하고 1년 후의 가능성을 확인해 보세요.</p></div><div class="icon">🌱</div></section>
+<div class="layout"><aside class="side">
+<button class="nav active" data-tab="dream"><span>🎯</span>DREAM</button><button class="nav" data-tab="plan"><span>🧭</span>PLAN A / B</button><button class="nav" data-tab="simulation"><span>📈</span>SIMULATION</button><button class="nav" data-tab="result"><span>🎁</span>RESULT</button><button class="nav" data-tab="grow"><span>🌳</span>MONEY GROW</button><button class="nav" data-tab="choice"><span>🌟</span>MY CHOICE</button>
+<small>교육용 시뮬레이션입니다. 실제 상품 조건은 금융회사에서 확인하세요.</small></aside><main>
+<section class="panel active" id="dream"><div class="eyebrow">STEP 01 · DREAM</div><h2>나의 저축 목표 정하기</h2><p class="desc">무엇을 위해 저축하고 싶나요? 구체적인 목표가 없어도 괜찮아요.</p>
+<div class="box" style="margin-top:0;background:#fffaf0;border-color:#f1e4c9"><b>💡 저축 목표 예시</b><p style="margin:5px 0 0;color:#75664d;font-size:13px">태블릿 구매 · 여행 경비 마련 · 운동화 구매 · 자기계발 · 미래를 위한 목돈 만들기</p></div>
+<div class="grid" style="margin-top:15px"><div class="field"><label for="goalName">나의 저축 목표 (선택)</label><input id="goalName" placeholder="예: 여행 경비, 미래를 위한 목돈"></div><div class="field"><label for="goalAmount">목표 금액 (원, 선택)</label><input id="goalAmount" type="number" min="1" placeholder="목표 금액을 입력하세요"></div><div class="field full"><label for="goalWhy">이 목표를 이루고 싶은 이유 (선택)</label><input id="goalWhy" placeholder="나에게 저축이 중요한 이유를 적어보세요"></div></div>
+<div class="actions"><button class="btn" onclick="saveDream();go('plan')">저축 상황 선택하기 →</button></div><div class="box"><b>나의 DREAM</b><div style="font-size:22px;font-weight:800;margin-top:5px" id="dreamSummary">아직 목표를 정하지 않았어요.</div><div id="dreamWhy" class="hint"></div></div></section>
+
+<section class="panel" id="plan"><div class="eyebrow">STEP 02 · PLAN</div><h2>나에게 맞는 저축 방법 선택하기</h2><p class="desc">현재 나의 경제 상황에 맞는 저축 방법을 선택해 보세요.</p>
+<div class="cards">
+<button class="choice" id="choiceA" onclick="choosePlan('A')"><div class="emoji">💰</div><span class="pill">PLAN A</span><h3>목돈이 있어요!</h3><p>이미 모아둔 목돈을 정기예금에 맡기고 이자를 받고 싶어요.</p><b>정기예금 체험하기 →</b><small class="hint" style="display:block;margin-top:5px">교육용 구분 기준: 보유 목돈 30만 원 이상</small></button>
+<button class="choice" id="choiceB" onclick="choosePlan('B')"><div class="emoji">🌱</div><span class="pill">PLAN B</span><h3>이제부터 모을래요!</h3><p>매월 용돈의 일부를 꾸준히 정기적금으로 저축하고 싶어요.</p><b>정기적금 체험하기 →</b><small class="hint" style="display:block;margin-top:5px">초기 목돈 없이 시작하는 저축</small></button>
+</div>
+<div id="planFields" class="box" style="display:none"><h3 id="planTitle" style="margin:0 0 12px"></h3><div class="grid">
+<div class="field" id="lumpField"><label for="lump">현재 보유 목돈 (원)</label><input id="lump" type="number" min="300000" placeholder="예: 500000"></div>
+<div class="field"><label for="allowance">한 달 용돈 / 수입 (원)</label><input id="allowance" type="number" min="0" placeholder="예: 50000"></div>
+<div class="field"><label for="spending">한 달 평균 소비 (원)</label><input id="spending" type="number" min="0" placeholder="예: 30000"></div>
+<div class="field" id="monthlyField"><label for="monthlySave">매월 저축할 금액 (원)</label><input id="monthlySave" type="number" min="0" placeholder="예: 20000"></div>
+<div class="field"><label for="term">저축 기간</label><select id="term"><option value="" selected disabled>저축 기간을 선택하세요</option><option value="6">6개월</option><option value="12">12개월 (1년)</option><option value="24">24개월 (2년)</option></select></div>
+</div><p class="hint" id="planHint">매월 수입과 소비를 확인해 무리 없는 금액을 정해 보세요.</p><div class="actions"><button class="btn" type="button" onclick="savePlan()">나의 저축 시뮬레이션 →</button></div><div id="planFeedback" class="hint"></div></div></section>
+
+<section class="panel" id="simulation"><div class="eyebrow">STEP 03 · SIMULATION</div><h2>나의 저축 시뮬레이션</h2><p class="desc">입력한 저축 계획과 상품 금리를 바탕으로 만기 예상 금액을 확인해 보세요.</p><div id="simEmpty" class="warn">먼저 PLAN A 또는 PLAN B를 선택하고 저축 계획을 입력해 주세요.</div><div id="simContent" style="display:none"><div class="stats"><div class="stat"><small>저축 방법</small><b id="simType">—</b></div><div class="stat"><small>저축 원금</small><b id="simPrincipal">—</b></div><div class="stat"><small>저축 기간</small><b id="simTerm">—</b></div></div><div class="box" id="inlineBank" style="background:#e9f4ef">
+  <h3 id="inlineBankTitle" style="margin:0 0 6px">🔎 금융상품 금리 확인하기</h3>
+  <p class="hint" id="inlineBankDesc">나의 저축 방식에 맞는 상품을 검색하고 금리를 입력하세요.</p>
+  <a id="inlineNaverLink" href="https://pay.naver.com/savings/list/deposit?from=search" target="_blank" rel="noopener" class="btn" style="display:inline-block;text-decoration:none;margin:6px 0 14px">네이버 정기예금 검색 ↗</a>
+  <div class="grid">
+    <div class="field"><label for="simBankName">찾은 상품명</label><input id="simBankName" placeholder="예: ○○은행 정기예금"></div>
+    <div class="field"><label for="simBankRate">적용 금리 (연 %, 기본+우대)</label><input id="simBankRate" type="number" min="0" step=".01" placeholder="예: 3.2"></div>
+  </div>
+  <p class="hint" style="margin:8px 0">우대금리 조건을 충족할 수 있는지 확인하고 실제 적용 가능한 금리를 입력하세요.</p>
+  <button class="btn" onclick="calculateInline()">이 금리로 만기 수령액 계산하기 →</button>
+  <div id="inlineBankOutput" class="hint" style="margin-top:12px">상품 금리를 입력하면 예상 만기 수령액이 계산됩니다.</div>
+  <div class="warn">교육용 근사 계산입니다. 일반과세 이자소득세 15.4%를 가정합니다. 실제 이자 계산은 납입일, 상품별 이자 산식, 우대금리 조건 및 약관에 따라 달라질 수 있습니다.</div>
+</div>
+</div></section>
+
+<section class="panel" id="bank"><div class="eyebrow">STEP 04 · BANK</div><h2 id="bankHeading">예금·적금 상품 비교 연구소</h2><p class="desc" id="bankDesc">실제 금융상품을 검색해 금리와 조건을 확인한 뒤 입력해 보세요.</p>
+<div class="box" style="margin-top:0"><b id="searchTitle">🔎 실제 상품 찾아보기</b><p class="hint" id="searchDesc">선택한 저축 방식에 맞는 상품을 검색하세요.</p><a id="naverLink" href="https://pay.naver.com/savings/list/deposit?from=search" target="_blank" rel="noopener" class="btn" style="display:inline-block;text-decoration:none">네이버 상품 검색 ↗</a></div>
+<div class="grid" style="margin-top:16px"><div class="field"><label for="bankName">찾은 상품명</label><input id="bankName" placeholder="예: ○○은행 정기예금"></div><div class="field"><label for="bankRate">적용 금리 (연 %, 기본+우대)</label><input id="bankRate" type="number" min="0" step=".01" placeholder="예: 3.2"></div></div><div class="hint" style="margin-top:8px">우대금리 조건을 충족할 수 있는지 확인하고 실제 적용 가능한 금리를 입력하세요.</div>
+<div class="actions"><button class="btn" onclick="calculateAll()">이 금리로 만기 수령액 계산하기</button></div><div class="box" id="bankOutput">상품 금리를 입력하면 예상 만기 수령액이 계산됩니다.</div><div class="warn">교육용 근사 계산입니다. 일반과세 이자소득세 15.4%를 가정합니다. 실제 이자 계산은 납입일, 상품별 이자 산식, 우대금리 조건, 세금 및 약관에 따라 달라질 수 있습니다.</div></section>
+
+<section class="panel" id="result"><div class="eyebrow">STEP 05 · RESULT</div><h2>나의 만기 수령액으로 무엇을 할 수 있을까?</h2><p class="desc">나의 저축 결과를 확인하고, 만기 후 돈을 어떻게 사용할지 생각해 보세요.</p><div class="box"><div class="hint">예상 세후 만기 수령액</div><div class="big" id="resultMaturity">금리를 입력해 주세요</div><div class="stats"><div class="stat"><small>저축 원금</small><b id="resultPrincipal">—</b></div><div class="stat"><small>세후 이자</small><b id="resultInterest">—</b></div><div class="stat"><small>저축 방식</small><b id="resultType">—</b></div></div></div>
+<h3 style="margin-top:23px">🎁 이 금액으로 무엇을 할 수 있을까요?</h3><p class="hint">만기 수령액에 맞는 구매·서비스 예시입니다. 가격은 브랜드와 시기에 따라 달라집니다.</p><div id="purchaseExamples" class="itemgrid"><div class="item">저축 결과를 계산하면 예시가 나타나요.</div></div><div class="box" style="background:#f7faf8;border-color:#dce7e2;margin-top:22px">
+  <h3 style="margin:0 0 6px">🌱 만기 후에도 저축을 이어간다면?</h3>
+  <p class="desc" style="margin:0 0 13px">만기 수령한 돈을 사용하지 않고 다시 예치하면, 시간이 지날수록 내 돈은 얼마나 자라날까요?</p>
+  <div class="choice" style="cursor:default;background:#fff">
+    <div style="font-size:20px">✨ 만기 원금과 이자를 다시 저축하고 미래의 금액을 확인해 보세요.</div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="go('grow')">MONEY GROW 체험하기 →</button></div>
+</div></section>
+
+<section class="panel" id="grow"><div class="eyebrow">STEP 06 · MONEY GROW</div><h2>만기 금액, 다시 저축하면?</h2><p class="desc">만기 때 받은 원금과 이자를 다시 예치해 돈이 어떻게 달라지는지 확인해 보세요.</p><div class="box" style="margin-top:0"><div class="hint">재예치 시작 금액 (직전 만기 수령액)</div><div class="big" id="reinvestStart">—</div></div>
+<div class="grid" style="margin-top:15px"><div class="field"><label for="reRate">재예치 금리 (연 %)</label><input id="reRate" type="number" min="0" step=".01" placeholder="예: 3.0"></div><div class="field"><label for="reYears">재예치 기간</label><select id="reYears"><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="5">5년</option></select></div></div><div class="actions"><button class="btn" onclick="reinvest()">재예치 결과 확인하기</button></div><div id="growResult" class="box">먼저 BANK에서 금리를 입력하고 만기 수령액을 계산해 주세요.</div>
+<div class="warn">매년 만기 시 원금과 세후 이자를 전액 재예치하고 동일한 금리가 유지된다고 가정한 교육용 복리 시뮬레이션입니다. 실제 금리와 세금, 재가입 조건은 달라질 수 있습니다.</div>
+<h3>나의 선택은?</h3><p class="desc">만기 수령한 돈을 어떻게 활용하고 싶은가요? 나의 상황과 목표에 맞게 선택해 보세요.</p>
+<div class="cards">
+<button class="choice" type="button" onclick="selectOutcome('spend')"><div class="emoji">🎁</div><h3>지금의 나를 위한 소비</h3><p>모은 돈으로 필요한 물건을 사거나 새로운 경험을 해요.</p></button>
+<button class="choice" type="button" onclick="selectOutcome('reinvest')"><div class="emoji">🌳</div><h3>미래의 나를 위한 재예치</h3><p>만기 금액을 다시 예치해 미래의 자산을 준비해요.</p></button>
+</div>
+<div class="actions" style="justify-content:flex-end"><button class="btn gold" onclick="go('choice')">나의 선택 확인하기 →</button></div></section>
+
+<section class="panel" id="choice"><div class="eyebrow">STEP 07 · MY CHOICE</div><h2>나의 저축 선택, 참 잘했어요!</h2><p class="desc">내가 선택한 방법으로 오늘의 만족과 내일의 가능성을 함께 생각해 봐요.</p>
+<div class="box" id="choiceResult" style="text-align:center;padding:30px 20px">
+  <div style="font-size:76px;line-height:1.3" id="choiceMascot">🐣</div>
+  <div class="pill" id="choicePill">MY CHOICE</div>
+  <h2 id="choiceHeadline" style="font-size:26px;margin:12px 0">나의 선택을 기다리고 있어요!</h2>
+  <p id="choiceMessage" style="font-size:17px;margin:0 auto;max-width:650px">MONEY GROW에서 소비 또는 재예치를 선택하면 귀여운 저축 친구가 응원 메시지를 전해줄게요.</p>
+  <div class="box" style="background:#fff;border-color:#dce7e2;max-width:650px;margin:20px auto 0">
+    <b id="choiceTagline">저축은 나의 꿈을 키우는 작은 씨앗!</b>
+    <p id="choiceDetail" class="hint" style="font-size:13px;margin:8px 0 0">나에게 맞는 선택을 하고, 계획적으로 실천해 보세요.</p>
+  </div>
+</div>
+<div class="actions" style="justify-content:center"><button class="btn alt" onclick="go('grow')">← MONEY GROW로 돌아가기</button><button class="btn" onclick="location.reload()">처음부터 다시 하기</button></div>
+</section>
+
+
+</main></div><footer>Dreams Come True · 청소년 금융교육 체험 웹앱</footer></div>
+<script>
+const $=id=>document.getElementById(id);let plan=null,principal=0,interestNet=0,maturity=0,rate=0,term=12,monthly=0,lump=0,planSaved=false;
+const fmt=n=>Math.round(n||0).toLocaleString('ko-KR')+'원';
+function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='bank')setBankLink();if(id==='simulation')updateSim();if(id==='result')updateResult();if(id==='grow')$('reinvestStart').textContent=maturity?fmt(maturity):'먼저 만기 수령액을 계산해 주세요.'}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function saveDream(){$('dreamSummary').textContent=$('goalName').value.trim()||'나의 저축 목표';$('dreamWhy').textContent=$('goalWhy').value.trim();}['goalName','goalWhy'].forEach(id=>$(id).addEventListener('input',saveDream));
+function choosePlan(p){plan=p;planSaved=false;document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));$('choice'+p).classList.add('selected');$('planFields').style.display='block';$('planTitle').textContent=p==='A'?'💰 PLAN A · 목돈을 정기예금에 예치하기':'🌱 PLAN B · 매월 일정 금액을 정기적금에 저축하기';$('lumpField').style.display=p==='A'?'flex':'none';$('monthlyField').style.display=p==='B'?'flex':'none';$('allowance').parentElement.style.display=p==='B'?'flex':'none';$('spending').parentElement.style.display=p==='B'?'flex':'none';$('planHint').textContent=p==='A'?'보유한 목돈을 예치할 기간과 현재 용돈·소비 상황을 확인해 보세요.':'매월 용돈에서 소비를 제외하고 꾸준히 저축할 수 있는 금액을 정해 보세요.';setBankLink();$('planFields').scrollIntoView({behavior:'smooth',block:'start'});}
+function savePlan(){if(!plan)return alert('PLAN A 또는 PLAN B를 먼저 선택해 주세요.');let a=+$('allowance').value||0,s=+$('spending').value||0;monthly=plan==='B'?(+$('monthlySave').value||0):0;lump=plan==='A'?(+$('lump').value||0):0;term=+$('term').value;if(!term)return alert('저축 기간을 선택해 주세요.');if(plan==='A'&&lump<300000)return alert('PLAN A는 교육용 기준에 따라 30만 원 이상의 목돈을 입력해 주세요.');if(plan==='B'&&monthly<=0)return alert('매월 저축할 금액을 입력해 주세요.');if(plan==='B'&&a>0&&s>a)return alert('한 달 소비가 용돈보다 많습니다. 소비 금액을 확인해 주세요.');if(plan==='B'&&a>0&&monthly>a-s)return alert('매월 저축액이 용돈에서 소비를 뺀 금액보다 많습니다.');planSaved=true;$('planFeedback').textContent='저축 계획이 저장되었어요. SIMULATION으로 이동합니다.';go('simulation');}
+function setBankLink(){let isA=plan==='A';$('inlineBankTitle').textContent=isA?'🔎 정기예금 상품 찾아보기':'🔎 정기적금 상품 찾아보기';$('inlineBankDesc').textContent=isA?'목돈을 한 번에 예치할 정기예금 상품의 금리와 조건을 확인하세요.':'매월 일정 금액을 납입할 정기적금 상품의 금리와 조건을 확인하세요.';$('inlineNaverLink').href=isA?'https://pay.naver.com/savings/list/deposit?from=search':'https://pay.naver.com/savings/list/saving?from=search';$('inlineNaverLink').textContent=isA?'네이버 정기예금 검색 ↗':'네이버 정기적금 검색 ↗';$('simBankName').placeholder=isA?'예: ○○은행 정기예금':'예: ○○은행 정기적금';$('bankHeading').textContent=isA?'정기예금 상품 비교 연구소':'정기적금 상품 비교 연구소';$('bankDesc').textContent=isA?'목돈을 한 번에 예치할 정기예금 상품을 찾아보세요.':'매월 일정 금액을 납입할 정기적금 상품을 찾아보세요.';$('searchTitle').textContent=isA?'🔎 정기예금 상품 찾아보기':'🔎 정기적금 상품 찾아보기';$('searchDesc').textContent=isA?'목돈 예치 금액과 기간에 맞는 예금 상품의 금리와 조건을 확인하세요.':'매월 납입할 금액과 기간에 맞는 적금 상품의 금리와 조건을 확인하세요.';$('naverLink').href=isA?'https://pay.naver.com/savings/list/deposit?from=search':'https://pay.naver.com/savings/list/saving?from=search';$('naverLink').textContent=isA?'네이버 정기예금 검색 ↗':'네이버 정기적금 검색 ↗';$('bankName').placeholder=isA?'예: ○○은행 정기예금':'예: ○○은행 정기적금';}
+function calc(){if(!planSaved)return null;let r=rate/100/12,pre=0;if(plan==='A'){principal=lump;pre=lump*rate/100*term/12;}else{principal=monthly*term;for(let i=1;i<=term;i++)pre+=monthly*r*(term-i+1);}interestNet=Math.round(pre*.846);maturity=principal+interestNet;return {principal,pre,interestNet,maturity};}
+function calculateInline(){
+ if(!planSaved)return alert('먼저 PLAN에서 저축 계획을 저장해 주세요.');
+ const v=+$('simBankRate').value;
+ if(!Number.isFinite(v)||$('simBankRate').value.trim()===''||v<0)return alert('연 금리를 0 이상의 숫자로 입력해 주세요.');
+ rate=v;
+ const data=calc();
+ const name=$('simBankName').value.trim()||(plan==='A'?'정기예금 상품':'정기적금 상품');
+ $('inlineBankOutput').innerHTML=`<b>${name}</b><br>저축 원금 ${fmt(data.principal)} · 세후 이자 ${fmt(data.interestNet)}<br><b>예상 만기 수령액: ${fmt(data.maturity)}</b>`;
+ $('bankName').value=name;$('bankRate').value=v;
+ updateSim();updateResult();
+ go('result');
+}
+function calculateAll(){if(!planSaved)return alert('먼저 PLAN에서 저축 계획을 저장해 주세요.');let v=+$('bankRate').value;if(!Number.isFinite(v)||v<0)return alert('연 금리를 0 이상의 숫자로 입력해 주세요.');rate=v;$('simBankRate').value=v;$('simBankName').value=$('bankName').value;let data=calc();let name=$('bankName').value.trim()|| (plan==='A'?'정기예금 상품':'정기적금 상품');$('bankOutput').innerHTML=`<b>${name}</b><div class="stats"><div class="stat"><small>저축 원금</small><b>${fmt(data.principal)}</b></div><div class="stat"><small>세후 이자</small><b>${fmt(data.interestNet)}</b></div><div class="stat"><small>만기 수령액</small><b>${fmt(data.maturity)}</b></div></div>`;updateSim();updateResult();}
+function updateSim(){
+ if(!planSaved){$('simEmpty').style.display='block';$('simContent').style.display='none';return;}
+ $('simEmpty').style.display='none';
+ $('simContent').style.display='block';
+ let data=calc();
+ $('simType').textContent=plan==='A'?'정기예금':'정기적금';
+ $('simPrincipal').textContent=fmt(data.principal);
+ $('simTerm').textContent=term+'개월';
+}
+const examples=[{max:100000,items:['책·문구류·보드게임','영화 관람·카페·간단한 외식','온라인 강의·소규모 취미 체험']},{max:200000,items:['운동화·의류·가방','공연·스포츠 경기 관람','미용실·원데이 클래스']},{max:300000,items:['무선 이어폰 일부 제품','스포츠·취미용품','친구와 특별한 외식·체험']},{max:400000,items:['소형 가전·취미 장비','근교 1박 여행 경비 일부','문화생활·체험 활동']},{max:500000,items:['전자기기 주변기기','국내 여행 경비 일부','숙박·교통을 포함한 짧은 여행']},{max:600000,items:['태블릿 보급형 일부 모델','국내 여행·레저 활동','자기계발 교육 프로그램']},{max:700000,items:['스마트워치 일부 모델','여행 경비','취미 장비 및 교육 과정']},{max:800000,items:['태블릿 일부 모델','국내 여행 패키지 일부','전자기기 및 액세서리']},{max:900000,items:['노트북 일부 보급형 모델','국내 여행 경비','장기 취미·자기계발 과정']},{max:1000000,items:['태블릿·노트북 일부 모델','국내 여행 또는 여행 경비','여러 문화·체험 활동']},{max:Infinity,items:['고가 전자기기 구매 예산','국내외 여행 경비 일부','장기 자기계발·취미 프로젝트']}];
+function updateResult(){if(!planSaved||!rate){$('resultMaturity').textContent='PLAN과 BANK 정보를 입력해 주세요';$('purchaseExamples').innerHTML='<div class="item">저축 계획과 금리를 입력하면 예시가 나타나요.</div>';return}let d=calc();$('resultMaturity').textContent=fmt(d.maturity);$('resultPrincipal').textContent=fmt(d.principal);$('resultInterest').textContent=fmt(d.interestNet);$('resultType').textContent=plan==='A'?'정기예금':'정기적금';let low=Math.floor(d.maturity/100000)*100000,band=examples.find(x=>d.maturity<=x.max)||examples[examples.length-1];let title=d.maturity<100000?'1~10만 원대':d.maturity<1000000?`${Math.floor(d.maturity/100000)*10}~${Math.floor(d.maturity/100000)*10+10}만 원대`:'100만 원 이상';$('purchaseExamples').innerHTML=`<div class="item" style="grid-column:1/-1;background:#f4faf6"><b>내 금액 구간: ${title}</b><small>아래는 구매·서비스 아이디어이며 실제 가격은 달라질 수 있어요.</small></div>`+band.items.map(x=>`<div class="item">✨ ${x}</div>`).join('');}
+function updateResultIfReady(){updateResult()}
+let selectedOutcome=null;
+function selectOutcome(kind){
+ selectedOutcome=kind;
+ const amount=maturity?fmt(maturity):'나의 만기 수령액';
+ if(kind==='spend'){
+  $('choiceMascot').textContent='🦊💝';
+  $('choicePill').textContent='SMART FLEX';
+  $('choiceHeadline').textContent='계획적으로 즐기는 FLEX, 정말 현명해요!';
+  $('choiceMessage').textContent='필요한 곳에 알맞게 쓰는 소비는 오늘의 나에게 기쁨과 새로운 경험을 선물해요.';
+  $('choiceTagline').textContent='잘 모으고, 잘 쓰는 것도 멋진 금융 습관!';
+  $('choiceDetail').textContent=`나의 만기 수령액 ${amount} 안에서 꼭 필요한 것과 원하는 경험을 골라 보세요. 예산을 먼저 정하고 계획적으로 소비한다면 더욱 뿌듯한 FLEX가 될 거예요.`;
+ }else{
+  $('choiceMascot').textContent='🐻🌱🌸';
+  $('choicePill').textContent='MONEY GROW';
+  $('choiceHeadline').textContent='복리의 마법! 저축 씨앗에 꽃을 피워 볼까요?';
+  $('choiceMessage').textContent='만기 원금과 이자를 다시 예치하면, 이자가 다음 저축의 밑거름이 되어 돈이 조금씩 자라날 수 있어요.';
+  $('choiceTagline').textContent='오늘 심은 저축 씨앗, 내일은 더 큰 꿈으로!';
+  $('choiceDetail').textContent=`만기 수령액 ${amount}을 다시 저축하는 선택이에요. 재예치 기간과 금리에 따라 결과는 달라지지만, 꾸준히 이어가는 습관이 미래의 자산을 키우는 시작이 됩니다.`;
+ }
+ go('choice');
+}
+function reinvest(){if(!maturity||!rate)return alert('먼저 PLAN과 BANK에서 만기 수령액을 계산해 주세요.');let r=+$('reRate').value;if(!Number.isFinite(r)||r<0)return alert('재예치 금리를 입력해 주세요.');let years=+$('reYears').value,amount=maturity,rows='';for(let y=1;y<=years;y++){let gross=amount*r/100,tax=gross*.154,net=Math.round(gross-tax);amount+=net;rows+=`<tr><td>${y}년 차</td><td>${fmt(amount-net)}</td><td>${fmt(net)}</td><td><b>${fmt(amount)}</b></td></tr>`;}$('growResult').innerHTML=`<b>${years}년 후 예상 금액</b><div class="big">${fmt(amount)}</div><table><thead><tr><th>기간</th><th>재예치 원금</th><th>세후 이자</th><th>만기 금액</th></tr></thead><tbody>${rows}</tbody></table>`;}
+function coachAdvice(){if(!planSaved)return alert('먼저 저축 계획을 입력해 주세요.');let data=rate?calc():null;let msg=plan==='A'?`현재 목돈 ${fmt(lump)}을 정기예금에 예치하는 계획이에요. 만기 전에 사용할 가능성이 있는 돈인지, 예치 기간과 중도해지 조건을 확인해 보세요.`:`매월 ${fmt(monthly)}씩 꾸준히 저축하는 정기적금 계획이에요. 용돈에서 소비를 제외한 금액 안에서 무리 없이 유지할 수 있는지 점검해 보세요.`;if(data)msg+=`\\n예상 세후 만기 수령액은 ${fmt(data.maturity)}입니다. 만기 후에는 필요한 소비와 재예치 중 무엇이 현재 목표에 더 맞는지 생각해 보세요.`;$('chat').innerHTML+=`<div class="bubble ai"><b>🤖 저축 코치의 피드백</b><br>${msg}</div>`;}
+function makePrompt(){if(!planSaved)return alert('먼저 저축 계획을 입력해 주세요.');let prompt=`나는 청소년이고 ${plan==='A'?'목돈을 정기예금에 예치':'매월 일정 금액을 정기적금에 저축'}하려고 해. ${plan==='A'?'현재 목돈은 '+fmt(lump):'매월 저축액은 '+fmt(monthly)}이고 저축 기간은 ${term}개월이야. 용돈은 ${fmt(+$('allowance').value||0)}, 월 소비는 ${fmt(+$('spending').value||0)}이야. 나의 상황에 맞는 저축 계획 점검 방법과 만기 후 소비 또는 재예치 선택 시 고려할 점을 청소년 눈높이에서 설명해 줘.`;promptBox(prompt);}
+function promptBox(t){let w=window.open('','_blank','width=600,height=400');if(w){w.document.write('<textarea style="width:96%;height:85%;font:16px sans-serif">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea><p>내용을 복사해 생성형 AI에 붙여 넣으세요.</p>')}else alert(t);}
+saveDream();setBankLink();
+</script></body></html>
